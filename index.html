@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DevLog Board</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="header">
+    <div class="header-inner">
+      <div>
+        <h1>📚 DevLog Board</h1>
+        <p>개발 학습 기록 플랫폼</p>
+      </div>
+      <button id="add-btn" class="add-btn">✏️ 새 기록</button>
+    </div>
+  </header>
+
+  <main class="main">
+
+    <section id="stats" class="stats"></section>
+
+    <section class="controls">
+      <input type="text" id="search" placeholder="제목 또는 내용 검색..." autocomplete="off">
+      <div id="tag-filter" class="tag-filter"></div>
+      <div class="sort-row">
+        <label for="sort">정렬</label>
+        <select id="sort">
+          <option value="latest">최신순</option>
+          <option value="oldest">오래된순</option>
+          <option value="title">제목순</option>
+        </select>
+      </div>
+    </section>
+
+    <div id="card-grid" class="card-grid"></div>
+    <p id="empty" class="empty hidden">검색 결과가 없습니다.</p>
+
+  </main>
+
+  <!-- Add form modal -->
+  <div id="add-modal-backdrop" class="modal-backdrop hidden">
+    <div class="modal">
+      <button id="add-modal-close" class="modal-close" aria-label="닫기">✕</button>
+      <h2 id="add-modal-title">✏️ 새 학습 기록</h2>
+      <form id="add-form">
+        <div class="form-group">
+          <label for="form-title">제목 <span class="required">*</span></label>
+          <input type="text" id="form-title" placeholder="예: React Query staleTime 정리" required>
+        </div>
+        <div class="form-group">
+          <label for="form-content">내용 <span class="required">*</span></label>
+          <textarea id="form-content" rows="5" placeholder="학습한 내용을 적어보세요" required></textarea>
+        </div>
+        <div class="form-group">
+          <label for="form-tags">태그</label>
+          <input type="text" id="form-tags" placeholder="React, TypeScript, CS  (쉼표로 구분)">
+        </div>
+        <div class="form-group">
+          <label for="form-date">작성일</label>
+          <input type="date" id="form-date">
+        </div>
+        <div class="form-actions">
+          <button type="button" id="add-cancel" class="btn-cancel">취소</button>
+          <button type="submit" id="btn-submit" class="btn-submit">저장</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Detail modal -->
+  <div id="modal-backdrop" class="modal-backdrop hidden">
+    <div class="modal" role="dialog" aria-modal="true">
+      <button id="modal-close" class="modal-close" aria-label="닫기">✕</button>
+      <h2 id="modal-title"></h2>
+      <div id="modal-tags" class="modal-tags"></div>
+      <p id="modal-content" class="modal-content"></p>
+      <p id="modal-date" class="modal-date"></p>
+    </div>
+  </div>
+
+  <script src="pretext.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
